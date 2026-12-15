@@ -15,7 +15,7 @@
 |------------|---------|
 | helm       | 3.3.0   |
 | kubectl    | 1.19.0  |
-| kubernetes | 3.4.0   |
+| kubernetes | 3.6.0   |
 
 ## Modules
 

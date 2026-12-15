@@ -36,3 +36,4 @@ npm.bun = true
 "npm:prettier" = "latest"
 "npm:markdown-table-formatter" = "latest"
 "aqua:dprint/dprint" = "latest"
+"aqua:cli/cli" = "latest"

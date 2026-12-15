@@ -14,7 +14,7 @@
 
 | Name    | Version |
 |---------|---------|
-| proxmox | 0.119.0 |
+| proxmox | 0.125.1 |
 
 ## Modules
 
