@@ -80,11 +80,11 @@ jobs:
         with:
           minimum_release_age: 7d
           cache: false
-      - run: |
-          mise sbom --no-global > mise.cdx.json
-      - uses: actions/upload-artifact@v7.0.2
-        with:
-          path: mise.cdx.json
+      # - run: |
+      #     mise sbom --no-global > mise.cdx.json
+      # - uses: actions/upload-artifact@v7.0.2
+      #   with:
+      #     path: mise.cdx.json
       - run: |
           uv export --format=cyclonedx1.5 > uv.cdx.json
       - uses: actions/upload-artifact@v7.0.2
