@@ -1,6 +1,7 @@
 [tasks.setup]
 depends = [
-  "setup-ansible",
+  # "setup-ansible",
+  "setup-dprint",
   "setup-git",
   "setup-gh",
   "setup-prek",
@@ -8,10 +9,21 @@ depends = [
   "setup-uv",
 ]
 
-[tasks.setup-ansible]
-run = "ansible/requirements.yml"
-sources = ["ansible/collections/**/*", "ansible/requirements.yml"]
-outputs = ["{{env.HOME}}/.ansible/collections/ansible_collections"]
+# [tasks.setup-ansible]
+# run = "ansible/requirements.yml"
+# sources = ["ansible/collections/**/*", "ansible/requirements.yml"]
+# outputs = ["{{env.HOME}}/.ansible/collections/ansible_collections"]
+
+[tasks.setup-dprint]
+run = [
+  "dprint install",
+  "dprint completions fish > {{env.HOME}}/.config/fish/completions/dprint.fish",
+]
+sources = [".config/mise/mise.lock", ".config/dprint.json"]
+outputs = [
+  "{{env.HOME}}/.config/fish/completions/dprint.fish",
+  "{{env.HOME}}/.cache/dprint/"
+]
 
 [tasks.setup-git]
 run = [
