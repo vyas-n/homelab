@@ -28,6 +28,14 @@ hooks = [
 repo = "local"
 
 [[repos.hooks]]
+id = "docs"
+name = "docs"
+language = "system"
+entry = "mise run docs"
+types = ["terraform"]
+pass_filenames = false
+
+[[repos.hooks]]
 id = "fmt"
 name = "format"
 language = "system"
