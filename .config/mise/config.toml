@@ -8,6 +8,7 @@ experimental = true
 python.uv_venv_auto = true
 idiomatic_version_file_enable_tools = ["terraform", "python"]
 npm.bun = true
+minimum_release_age = "7d"
 
 [tools]
 # Core tools

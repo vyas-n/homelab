@@ -3,24 +3,24 @@
 lockfile_version = 5
 
 [[tools."aqua:argoproj/argo-cd"]]
-version = "3.6.4"
+version = "3.6.7"
 backend = "aqua:argoproj/argo-cd"
 specifiers = ["latest"]
 
 [tools."aqua:argoproj/argo-cd"."platforms.linux-x64"]
-checksum = "sha256:918edd91b3e2d5444fc0c682336707cf3fd9eca73bb80a95b890a46494ebef7c"
-url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.4/argocd-linux-amd64"
-url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/820309226"
+checksum = "sha256:ba0626c66c1edb9f2e0b19ed3bae641c9994c915abb586e3ff226a58bd19034b"
+url = "https://github.com/argoproj/argo-cd/releases/download/v3.6.7/argocd-linux-amd64"
+url_api = "https://api.github.com/repos/argoproj/argo-cd/releases/assets/886422919"
 
 [[tools."aqua:astral-sh/uv"]]
-version = "0.13.13"
+version = "0.13.16"
 backend = "aqua:astral-sh/uv"
 specifiers = ["latest"]
 
 [tools."aqua:astral-sh/uv"."platforms.linux-x64"]
-checksum = "sha256:f5721ccf97321af0b405ca7d615a830a332848e3dfb293bcd93e95c829ab37a9"
-url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744071"
+checksum = "sha256:26978cb79bfc8ce241cbe9d991003bd83a261c4e585d54c8a02901ee4783f806"
+url = "https://github.com/astral-sh/uv/releases/download/0.13.16/uv-x86_64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/888527844"
 provenance = "github-attestations"
 
 [[tools."aqua:casey/just"]]
@@ -45,25 +45,25 @@ url_api = "https://api.github.com/repos/cert-manager/cmctl/releases/assets/68185
 provenance = "cosign"
 
 [[tools."aqua:cli/cli"]]
-version = "2.106.1"
+version = "2.107.0"
 backend = "aqua:cli/cli"
 specifiers = ["latest"]
 
 [tools."aqua:cli/cli"."platforms.linux-x64"]
-checksum = "sha256:1bbab1a7006c882dcfb729ea48dd592958b0a681b38da26692018f941955266d"
-url = "https://github.com/cli/cli/releases/download/v2.106.1/gh_2.106.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/cli/cli/releases/assets/829690864"
+checksum = "sha256:3ff57ee1d323cf8ccb836f8fa4e59b9490aec0ebf596478e90f2ddd796bbb270"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/cli/cli/releases/assets/862566893"
 provenance = "github-attestations"
 
 [[tools."aqua:dprint/dprint"]]
-version = "0.66.3"
+version = "0.67.1"
 backend = "aqua:dprint/dprint"
 specifiers = ["latest"]
 
 [tools."aqua:dprint/dprint"."platforms.linux-x64"]
-checksum = "sha256:37f4cbae7c51762ab373f0bf9629fa24238d163423640af8fbf9be9ef1c57ae0"
-url = "https://github.com/dprint/dprint/releases/download/0.66.3/dprint-x86_64-unknown-linux-gnu.zip"
-url_api = "https://api.github.com/repos/dprint/dprint/releases/assets/851713886"
+checksum = "sha256:86871d5d944a9bd8d8827226ccf9620aa02c8e8165f98c1e6199a301ebb6e44b"
+url = "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-x86_64-unknown-linux-gnu.zip"
+url_api = "https://api.github.com/repos/dprint/dprint/releases/assets/872117657"
 provenance = "github-attestations"
 
 [[tools."aqua:j178/prek"]]
@@ -78,14 +78,14 @@ url_api = "https://api.github.com/repos/j178/prek/releases/assets/844591903"
 provenance = "github-attestations"
 
 [[tools."aqua:k0sproject/k0sctl"]]
-version = "0.34.0"
+version = "0.35.0"
 backend = "aqua:k0sproject/k0sctl"
 specifiers = ["latest"]
 
 [tools."aqua:k0sproject/k0sctl"."platforms.linux-x64"]
-checksum = "sha256:49439684e52a601924136ae8aa4aff81330c1976de8fe21d8a9a687fd68058ba"
-url = "https://github.com/k0sproject/k0sctl/releases/download/v0.34.0/k0sctl-linux-amd64"
-url_api = "https://api.github.com/repos/k0sproject/k0sctl/releases/assets/800189629"
+checksum = "sha256:ae004109ef3e6af43ab15a88d755d593951101849fee018a64b6401c647561ff"
+url = "https://github.com/k0sproject/k0sctl/releases/download/v0.35.0/k0sctl-linux-amd64"
+url_api = "https://api.github.com/repos/k0sproject/k0sctl/releases/assets/854264818"
 
 [[tools."aqua:opentofu/opentofu"]]
 version = "1.13.11"
@@ -201,18 +201,18 @@ backend = "npm:markdown-table-formatter"
 specifiers = ["latest"]
 
 [[tools."npm:prettier"]]
-version = "3.10.2"
+version = "3.10.3"
 backend = "npm:prettier"
 specifiers = ["latest"]
 
 [[tools."packslip:github.com/jdx/fnox"]]
-version = "1.52.0"
+version = "1.53.0"
 backend = "packslip:github.com/jdx/fnox"
 specifiers = ["latest"]
 
 [tools."packslip:github.com/jdx/fnox"."platforms.linux-x64"]
-checksum = "sha256:5263f0ce4cfdebc9f7461baddfd3ff1303f75395ec549f412872aa2d9966ee48"
-url = "https://github.com/jdx/fnox/releases/download/v1.52.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:d5fdcf4c3a99918ae9dbf4fbfae4d3e047826b562fc8aeb06b35169f8bd8efd6"
+url = "https://github.com/jdx/fnox/releases/download/v1.53.0/fnox-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/fnox/.github/workflows/release.yml"
 repository_ids = { repository = "1078762196" }
 

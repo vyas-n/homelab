@@ -27,19 +27,19 @@ wait_for = ["upgrade-dep-mise"]
 [tasks.upgrade-dep-submodule]
 run = "git submodule update --recursive --remote"
 
-[tasks.upgrade-dep-terraform]
-depends_post = ["docs"]
-run = '''
-    #!/usr/bin/env nu
-
-    glob infra/**/*/.terraform.lock.hcl
-    | path dirname
-    | uniq
-    | par-each { |tf_directory|
-        terraform -chdir=($tf_directory) init --upgrade
-    }
-'''
-wait_for = ["upgrade-dep-mise"]
+# [tasks.upgrade-dep-terraform]
+# depends_post = ["docs"]
+# run = '''
+#     #!/usr/bin/env nu
+#
+#     glob infra/**/*/.terraform.lock.hcl
+#     | path dirname
+#     | uniq
+#     | par-each { |tf_directory|
+#         terraform -chdir=($tf_directory) init --upgrade
+#     }
+# '''
+# wait_for = ["upgrade-dep-mise"]
 
 [tasks.upgrade-dep-mise]
 # TODO: env.MISE_GITHUB_TOKEN = { required = true }
