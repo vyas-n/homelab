@@ -6,7 +6,6 @@
 |--------------|-----------|
 | terraform    | >= 1.11.0 |
 | digitalocean | >= 2.67.0 |
-| onepassword  | >= 2.1.2  |
 
 ## Providers
 
