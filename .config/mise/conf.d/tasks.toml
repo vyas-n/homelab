@@ -22,7 +22,7 @@ depends = ["docs"]
 run = [
   "mise fmt",
   "just --fmt --unstable",
-  "terraform fmt --recursive .",
+  "tofu fmt --recursive .",
   "prettier --write .",
   "dprint fmt",
   "markdown-table-formatter **/*.md",
@@ -36,7 +36,7 @@ run = '''
     | path dirname
     | uniq
     | par-each {|tf_directory|
-        terraform -chdir=($tf_directory) validate
+        tofu -chdir=($tf_directory) validate
     }
 '''
 

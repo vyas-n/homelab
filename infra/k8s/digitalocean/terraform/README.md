@@ -16,7 +16,7 @@
 
 | Name         | Version |
 |--------------|---------|
-| digitalocean | 2.109.0 |
+| digitalocean | 2.112.1 |
 | kubernetes   | 3.6.0   |
 
 ## Modules

@@ -11,7 +11,7 @@
 
 | Name  | Version |
 |-------|---------|
-| unifi | 0.65.0  |
+| unifi | 0.70.2  |
 
 ## Resources
 
