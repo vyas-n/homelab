@@ -34,19 +34,19 @@ outputs = [
   "{{env.HOME}}/.config/fish/completions/prek.fish",
 ]
 
-[tasks.setup-terraform]
-run = '''
-    #!/usr/bin/env nu
-
-    glob infra/**/*/.terraform.lock.hcl
-    | path dirname
-    | uniq
-    | par-each { |tf_directory|
-        terraform -chdir=($tf_directory) init --backend=false
-    }
-'''
-sources = ["**/.terraform.lock.hcl", "**/terraform.tf"]
-outputs = ["**/.terraform"]
+# [tasks.setup-terraform]
+# run = '''
+#     #!/usr/bin/env nu
+#
+#     glob infra/**/*/.terraform.lock.hcl
+#     | path dirname
+#     | uniq
+#     | par-each { |tf_directory|
+#         terraform -chdir=($tf_directory) init --backend=false
+#     }
+# '''
+# sources = ["**/.terraform.lock.hcl", "**/terraform.tf"]
+# outputs = ["**/.terraform"]
 
 [tasks.setup-uv]
 run = "uv sync"

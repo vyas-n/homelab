@@ -2,9 +2,8 @@
 alias = ["bump"]
 depends = [
   "upgrade-dep-mise",
-  # "upgrade-dep-pinact",
   "upgrade-dep-submodule",
-  "upgrade-dep-terraform",
+  # "upgrade-dep-terraform",
   "upgrade-dep-uv",
 ]
 run = '''
@@ -14,11 +13,6 @@ run = '''
     mise latest python | save -f .python-version
     mise install
 '''
-
-# [tasks.upgrade-dep-pinact]
-# # TODO: set env.PINACT_GITHUB_TOKEN = { required = true }
-# run = "fnox exec -- pinact run --update"
-# wait_for = ["upgrade-dep-mise"]
 
 [tasks.upgrade-dep-uv]
 run = "uv lock --upgrade"
