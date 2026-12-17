@@ -37,3 +37,4 @@ npm.bun = true
 "npm:markdown-table-formatter" = "latest"
 "aqua:dprint/dprint" = "latest"
 "aqua:cli/cli" = "latest"
+"aqua:opentofu/opentofu" = "latest"

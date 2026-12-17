@@ -6,12 +6,13 @@
 |--------------|-----------|
 | terraform    | >= 1.11.0 |
 | digitalocean | >= 2.67.0 |
+| onepassword  | >= 2.1.2  |
 
 ## Providers
 
 | Name         | Version |
 |--------------|---------|
-| digitalocean | 2.109.0 |
+| digitalocean | 2.112.0 |
 
 ## Resources
 
