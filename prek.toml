@@ -42,3 +42,11 @@ language = "system"
 entry = "gh actions-lock"
 files = { glob = ".github/workflows/*" }
 pass_filenames = false
+
+[[repos.hooks]]
+id = "mise-lock"
+name = "mise-lock"
+language = "system"
+entry = "mise lock"
+files = { glob = ".config/mise/*" }
+pass_filenames = false
