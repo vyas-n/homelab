@@ -1,0 +1,4 @@
+# Terraform provider
+[secrets.DIGITALOCEAN_TOKEN]
+provider = "onepass_private"
+value = "DigitalOcean-PAT/token"

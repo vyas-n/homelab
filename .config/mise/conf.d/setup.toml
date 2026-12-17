@@ -19,10 +19,10 @@ run = [
   "dprint install",
   "dprint completions fish > {{env.HOME}}/.config/fish/completions/dprint.fish",
 ]
-sources = [".config/mise/mise.lock", ".config/dprint.json"]
+sources = [".config/dprint.json", ".config/mise/mise.lock"]
 outputs = [
   "{{env.HOME}}/.config/fish/completions/dprint.fish",
-  "{{env.HOME}}/.cache/dprint/"
+  "{{env.HOME}}/.cache/dprint/",
 ]
 
 [tasks.setup-git]
