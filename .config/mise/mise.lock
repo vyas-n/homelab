@@ -184,6 +184,11 @@ specifiers = ["latest"]
 checksum = "sha256:a531f5c08156828506cb0db029ef0ed4c4411482a2961763bcb1408ff2dbc0c0"
 url = "https://nodejs.org/dist/v26.15.0/node-v26.15.0-linux-x64.tar.gz"
 
+[[tools."npm:@devcontainers/cli"]]
+version = "0.92.0"
+backend = "npm:@devcontainers/cli"
+specifiers = ["latest"]
+
 [[tools."npm:markdown-table-formatter"]]
 version = "2.1.0"
 backend = "npm:markdown-table-formatter"
