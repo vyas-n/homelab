@@ -2,8 +2,9 @@
 depends = [
   "setup-ansible",
   "setup-git",
+  "setup-gh",
   "setup-prek",
-  "setup-terraform",
+  # "setup-terraform",
   "setup-uv",
 ]
 
@@ -18,6 +19,9 @@ run = [
   "git config --type=bool push.autoSetupRemote true",
 ]
 outputs = [".git/config"]
+
+[tasks.setup-gh]
+run = ["gh extension install github/gh-actions-lock"]
 
 [tasks.setup-prek]
 run = [

@@ -33,14 +33,14 @@ jobs:
       pull-requests: write
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: oxsecurity/megalinter/flavors/terraform@f2fe8c1cba37091848df3e524066c8c23ef353ed # v10.2.0
+      - uses: oxsecurity/megalinter/flavors/terraform@v10.2.0
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      - uses: actions/upload-artifact@v7.0.2
         if: always() && !cancelled()
         with:
           name: MegaLinter reports
@@ -57,10 +57,10 @@ jobs:
     permissions:
       security-events: write # required to upload zizmor sarif to GitHub Advanced Security
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+      - uses: zizmorcore/zizmor-action@v0.9.2
         with:
           persona: pedantic
   sbom:
@@ -69,24 +69,24 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/cache@v6
+      - uses: actions/cache@v6.1.0
         with:
           path: ~/.local/share/mise
           key: mise-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/mise.toml', '**/.mise.toml', '**/mise.*.toml', '**/.mise.*.toml', '**/mise.lock', '**/.mise.lock', '**/mise.*.lock', '**/.tool-versions') }}
-      - uses: jdx/mise-action@v4
+      - uses: jdx/mise-action@v4.3.0
         with:
           minimum_release_age: 7d
           cache: false
       - run: |
           mise sbom --no-global > mise.cdx.json
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           path: mise.cdx.json
       - run: |
           uv export --format=cyclonedx1.5 > uv.cdx.json
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7.0.2
         with:
           path: uv.cdx.json
