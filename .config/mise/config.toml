@@ -6,8 +6,9 @@ lockfile = true
 lockfile_platforms = ["linux-x64"]
 experimental = true
 python.uv_venv_auto = true
-idiomatic_version_file_enable_tools = ["terraform", "python"]
+idiomatic_version_file_enable_tools = ["python"]
 npm.bun = true
+minimum_release_age = "7d"
 
 [tools]
 # Core tools
@@ -26,7 +27,6 @@ npm.bun = true
 "aqua:j178/prek" = "latest"
 "aqua:k0sproject/k0sctl" = "latest"
 "aqua:sharkdp/fd" = "latest"
-"aqua:suzuki-shunsuke/pinact" = "latest"
 "aqua:terraform-docs/terraform-docs" = "latest"
 "aqua:terraform-linters/tflint" = "latest"
 "aqua:zizmorcore/zizmor" = "latest"
@@ -36,3 +36,6 @@ npm.bun = true
 "npm:prettier" = "latest"
 "npm:markdown-table-formatter" = "latest"
 "aqua:dprint/dprint" = "latest"
+"aqua:cli/cli" = "latest"
+"aqua:opentofu/opentofu" = "latest"
+"npm:@devcontainers/cli" = "latest"

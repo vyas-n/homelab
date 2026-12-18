@@ -1,0 +1,66 @@
+[tasks.setup]
+depends = [
+  # "setup-ansible",
+  "setup-dprint",
+  "setup-git",
+  "setup-gh",
+  "setup-prek",
+  "setup-tofu",
+  "setup-uv",
+]
+
+# [tasks.setup-ansible]
+# run = "ansible/requirements.yml"
+# sources = ["ansible/collections/**/*", "ansible/requirements.yml"]
+# outputs = ["{{env.HOME}}/.ansible/collections/ansible_collections"]
+
+[tasks.setup-dprint]
+run = [
+  "dprint install",
+  "dprint completions fish > {{env.HOME}}/.config/fish/completions/dprint.fish",
+]
+sources = [".config/dprint.json", ".config/mise/mise.lock"]
+outputs = [
+  "{{env.HOME}}/.config/fish/completions/dprint.fish",
+  "{{env.HOME}}/.cache/dprint/",
+]
+
+[tasks.setup-git]
+run = [
+  "git config --type=bool commit.gpgsign true",
+  "git config --type=bool push.autoSetupRemote true",
+]
+outputs = [".git/config"]
+
+[tasks.setup-gh]
+run = ["gh extension install github/gh-actions-lock"]
+
+[tasks.setup-prek]
+run = [
+  "prek install",
+  "prek util generate-shell-completion fish > {{env.HOME}}/.config/fish/completions/prek.fish",
+]
+sources = [".config/mise/mise.lock", "prek.toml"]
+outputs = [
+  ".git/hooks/pre-commit",
+  "{{env.HOME}}/.config/fish/completions/prek.fish",
+]
+
+[tasks.setup-tofu]
+run = '''
+    #!/usr/bin/env nu
+
+    glob infra/**/*/.terraform.lock.hcl
+    | path dirname
+    | uniq
+    | par-each { |tf_directory|
+        tofu -chdir=($tf_directory) init --backend=false
+    }
+'''
+sources = ["**/.terraform.lock.hcl", "**/versions.tf"]
+outputs = ["**/.terraform"]
+
+[tasks.setup-uv]
+run = "uv sync"
+sources = ["pyproject.toml", "uv.lock"]
+outputs = [".venv"]

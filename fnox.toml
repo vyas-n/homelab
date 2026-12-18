@@ -3,8 +3,20 @@ default_provider = "onepass"
 [providers.onepass]
 type = "1password"
 vault = "Seeding"
+[providers.onepass_private]
+type = "1password"
+vault = "Private"
 
+# Mise tasks
 [secrets.PINACT_GITHUB_TOKEN]
 value = "GitHub-PAT-vyas-n/token"
 [secrets.MISE_GITHUB_TOKEN]
 value = "GitHub-PAT-vyas-n/token"
+
+# S3 state backend
+[secrets.AWS_ACCESS_KEY_ID]
+provider = "onepass_private"
+value = "DigitalOcean-S3Access/username"
+[secrets.AWS_SECRET_ACCESS_KEY]
+provider = "onepass_private"
+value = "DigitalOcean-S3Access/credential"

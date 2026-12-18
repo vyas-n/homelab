@@ -1,38 +1,53 @@
 ---
 # Dependabot Config: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 version: 2
+multi-ecosystem-groups:
+  remote-exec-infra:
+    schedule:
+      interval: weekly
+    assignees: [vyas-n]
+    commit-message:
+      prefix: chore
+      include: scope
+  local-exec-infra:
+    schedule:
+      interval: weekly
+    assignees: [vyas-n]
+    commit-message:
+      prefix: chore
+      include: scope
+  dev-deps:
+    schedule:
+      interval: weekly
+    assignees: [vyas-n]
+    commit-message:
+      prefix: chore
+      include: scope
 updates:
   - package-ecosystem: github-actions
-    directory: /
+    directories: [/]
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
-    groups:
-      github-actions:
-        patterns:
-          - "*"
+    multi-ecosystem-group: dev-deps
+    patterns: ["*"]
   - package-ecosystem: docker-compose
-    directories:
-      - infra/docker-server/*
+    directories: [infra/docker-server/*]
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
-    groups:
-      docker-compose:
-        patterns:
-          - "*"
+    multi-ecosystem-group: local-exec-infra
+    patterns: ["*"]
   - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
-    groups:
-      uv:
-        patterns:
-          - "*"
+    multi-ecosystem-group: local-exec-infra
+    patterns: ["*"]
   - package-ecosystem: terraform
     directories:
       - infra/digitalocean/**/terraform
@@ -47,10 +62,8 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
-    groups:
-      terraform-remote-exec:
-        patterns:
-          - "*"
+    multi-ecosystem-group: remote-exec-infra
+    patterns: ["*"]
   - package-ecosystem: terraform
     directories:
       - infra/secrets/terraform
@@ -59,22 +72,24 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
-    groups:
-      terraform-local-exec:
-        patterns:
-          - "*"
+    multi-ecosystem-group: local-exec-infra
+    patterns: ["*"]
     ignore:
       # Cloudflare provider version 5 doesn't have a clear upgrade path from version 4.
       - dependency-name: cloudflare/cloudflare
         update-types:
           - version-update:semver-major
   - package-ecosystem: devcontainers
-    directory: /
+    directories: [/]
     schedule:
       interval: weekly
     cooldown:
       default-days: 7
-    groups:
-      devcontainers:
-        patterns:
-          - "*"
+    multi-ecosystem-group: dev-deps
+    patterns: ["*"]
+  - package-ecosystem: docker
+    cooldown:
+      default-days: 7
+    directories: [.devcontainer]
+    multi-ecosystem-group: dev-deps
+    patterns: ["*"]

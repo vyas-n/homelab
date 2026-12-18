@@ -1,11 +1,23 @@
-# This file is maintained automatically by "terraform init".
+# This file is maintained automatically by "tofu init".
 # Manual edits may be lost in future updates.
 
-provider "registry.terraform.io/tailscale/tailscale" {
+provider "registry.opentofu.org/tailscale/tailscale" {
   version     = "0.30.0"
   constraints = ">= 0.22.0"
   hashes = [
+    "h1:0KDVeo1C27rzLL7q4lKB+I12k7h6wQ9VPJnigejIsCE=",
+    "h1:1gGbEpL0AbI/WOZ/3tODqH6emy56Nz8eBXdpmLDoKdY=",
+    "h1:9WkwZEAoS7CJGFZKFoGgSlG1lwe/yngYC2BPCzLcbaQ=",
+    "h1:EGLbRgq416CjEGqJIpOuLc3naLxONJ/A+mX59Barc/s=",
+    "h1:FyZLjq/+yYQXwjm31AIMiLgLgzb1BNEyXlDyQoZefhY=",
+    "h1:H2xo6Wb9GctiX6jQPxVqROPVsrLcJwzi01cYsvpd8Xo=",
+    "h1:OE+ZCq0f43MHoXANxUeqHKid9wwfl8hB/FMsggsOp/I=",
+    "h1:UTjLjmU1efabu7iaNkle7XtVb8wX0+5A/TyNkQtUpXk=",
     "h1:Z1ZksETzZ1F5Ug3z3Jn4asutdlifd2gk89UTQBy/wqA=",
+    "h1:dlHZ0UtWxr6tzRj/NAOeCzJVn374cgPdVwInKY1zfes=",
+    "h1:tBuz658tG3fCtN6IwgNsPL1wsdilv4+gnwQ5/JoboOY=",
+    "h1:vObqeOsFJ4+iawoTMah0NnFQuOarUaa53awScJmQ99A=",
+    "h1:zDYj+I2Uo6Su13exE/C1mUJ0g/zZLAFuUR1jBJr38ds=",
     "zh:246b17c98b9f9e7c4d54d2dbd4a8f12f9631526a51e782746ed3367656fcabfa",
     "zh:5037942a200179b4fbd45ac7ca5d106bf3957faaf9fd9159ff434f67a7321200",
     "zh:5be9fd3c50cf8c661bb152f49cb3cc64a9a78e767634a1118e4ced22b5c3ab17",
