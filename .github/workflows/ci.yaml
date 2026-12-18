@@ -31,7 +31,7 @@ jobs:
       # MegaLinter permissions
       checks: write
       pull-requests: write
-
+      contents: read
     steps:
       - uses: actions/checkout@v7.0.1
         with:
