@@ -47,3 +47,34 @@ module "kargo" {
     module.argo_rollouts
   ]
 }
+
+module "kube_prometheus_stack" {
+  source = "./modules/kube-prometheus-stack"
+
+  storage_class_name = "do-block-storage"
+
+  kubernetes_namespace = kubernetes_namespace_v1.kube_prometheus_stack.id
+  ingress_annotations  = module.tailscale_operator.ingress_annotations
+  ingress_class        = module.tailscale_operator.ingress_class
+  ingress_hosts = {
+    grafana = "grafana-do"
+  }
+  ingress_domains = {
+    grafana = "grafana-do.tail5c72f1.ts.net"
+  }
+
+  depends_on = [
+    module.cert_manager,
+    module.metrics_server,
+  ]
+}
+
+module "metrics_server" {
+  source = "./modules/metrics-server"
+
+  kubernetes_namespace = kubernetes_namespace_v1.metrics_server.id
+
+  depends_on = [
+    module.cert_manager,
+  ]
+}

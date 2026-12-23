@@ -28,3 +28,15 @@ resource "kubernetes_namespace_v1" "tailscale" {
     name = "tailscale"
   }
 }
+
+resource "kubernetes_namespace_v1" "metrics_server" {
+  metadata {
+    name = "metrics-server"
+  }
+}
+
+resource "kubernetes_namespace_v1" "kube_prometheus_stack" {
+  metadata {
+    name = "kube-prometheus-stack"
+  }
+}

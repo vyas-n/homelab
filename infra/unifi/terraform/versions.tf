@@ -5,12 +5,6 @@
 
 terraform {
   required_version = ">= 1.11.0"
-  # cloud {
-  #   organization = "vyas-n"
-  #   workspaces {
-  #     name = "unifi"
-  #   }
-  # }
   backend "s3" {
     endpoints = {
       s3 = "https://nyc3.digitaloceanspaces.com"

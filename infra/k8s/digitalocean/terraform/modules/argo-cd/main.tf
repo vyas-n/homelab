@@ -4,7 +4,7 @@ resource "helm_release" "argo_cd" {
   repository = "oci://ghcr.io/argoproj/argo-helm"
   name       = "argo-cd"
   namespace  = var.kubernetes_namespace
-  version    = "10.9.1"
+  version    = "10.20.12"
   lint       = true
   wait       = true
 

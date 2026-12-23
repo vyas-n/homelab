@@ -3,7 +3,7 @@ resource "helm_release" "cert_manager" {
   chart      = "cert-manager"
   repository = "oci://quay.io/jetstack/charts"
   name       = "cert-manager"
-  version    = "1.21.2"
+  version    = "1.22.0"
   namespace  = var.kubernetes_namespace
   lint       = true
   wait       = true

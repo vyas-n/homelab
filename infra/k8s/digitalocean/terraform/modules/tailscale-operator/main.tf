@@ -27,7 +27,7 @@ resource "helm_release" "tailscale_operator" {
   chart      = "tailscale-operator"
   repository = "https://pkgs.tailscale.com/helmcharts"
   name       = "tailscale-operator"
-  version    = "1.102.3"
+  version    = "1.106.6"
   namespace  = var.kubernetes_namespace
   lint       = true
   wait       = true
