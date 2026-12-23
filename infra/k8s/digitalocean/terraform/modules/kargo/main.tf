@@ -25,7 +25,7 @@ resource "helm_release" "kargo" {
   repository = "oci://ghcr.io/akuity/kargo-charts"
   name       = "kargo"
   namespace  = var.kubernetes_namespace
-  version    = "1.11.4"
+  version    = "1.12.10"
   lint       = true
   wait       = true
 

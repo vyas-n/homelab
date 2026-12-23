@@ -4,10 +4,9 @@ ANSIBLE_CONFIG = "{{ config_root }}/ansible/ansible.cfg"
 [settings]
 lockfile = true
 lockfile_platforms = ["linux-x64"]
-experimental = true
 python.uv_venv_auto = true
 idiomatic_version_file_enable_tools = ["python"]
-npm.bun = true
+npm.package_manager = "bun"
 minimum_release_age = "7d"
 
 [tools]
@@ -39,3 +38,4 @@ minimum_release_age = "7d"
 "aqua:cli/cli" = "latest"
 "aqua:opentofu/opentofu" = "latest"
 "npm:@devcontainers/cli" = "latest"
+"aqua:opentofu/tofu-ls" = "latest"

@@ -4,7 +4,7 @@ resource "helm_release" "argo_rollouts" {
   repository = "oci://ghcr.io/argoproj/argo-helm"
   name       = "argo-rollouts"
   namespace  = var.kubernetes_namespace
-  version    = "2.43.1"
+  version    = "2.44.1"
   lint       = true
   wait       = true
 

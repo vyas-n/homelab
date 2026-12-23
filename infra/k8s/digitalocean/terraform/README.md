@@ -16,18 +16,20 @@
 
 | Name         | Version |
 |--------------|---------|
-| digitalocean | 2.112.1 |
+| digitalocean | 2.113.0 |
 | kubernetes   | 3.6.0   |
 
 ## Modules
 
-| Name                | Source                       | Version |
-|---------------------|------------------------------|---------|
-| argo\_cd            | ./modules/argo-cd            | n/a     |
-| argo\_rollouts      | ./modules/argo-rollouts      | n/a     |
-| cert\_manager       | ./modules/cert-manager       | n/a     |
-| kargo               | ./modules/kargo              | n/a     |
-| tailscale\_operator | ./modules/tailscale-operator | n/a     |
+| Name                    | Source                          | Version |
+|-------------------------|---------------------------------|---------|
+| argo\_cd                | ./modules/argo-cd               | n/a     |
+| argo\_rollouts          | ./modules/argo-rollouts         | n/a     |
+| cert\_manager           | ./modules/cert-manager          | n/a     |
+| kargo                   | ./modules/kargo                 | n/a     |
+| kube\_prometheus\_stack | ./modules/kube-prometheus-stack | n/a     |
+| metrics\_server         | ./modules/metrics-server        | n/a     |
+| tailscale\_operator     | ./modules/tailscale-operator    | n/a     |
 
 ## Resources
 
@@ -38,11 +40,14 @@
 | [kubernetes_namespace_v1.argo_rollouts](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                | resource    |
 | [kubernetes_namespace_v1.cert_manager](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                 | resource    |
 | [kubernetes_namespace_v1.kargo](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                        | resource    |
+| [kubernetes_namespace_v1.kube_prometheus_stack](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)        | resource    |
+| [kubernetes_namespace_v1.metrics_server](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)               | resource    |
 | [kubernetes_namespace_v1.tailscale](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                    | resource    |
 | [digitalocean_kubernetes_cluster.do_k8s](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/data-sources/kubernetes_cluster) | data source |
 
 ## Outputs
 
-| Name  | Description |
-|-------|-------------|
-| kargo | n/a         |
+| Name                    | Description |
+|-------------------------|-------------|
+| kargo                   | n/a         |
+| kube\_prometheus\_stack | n/a         |

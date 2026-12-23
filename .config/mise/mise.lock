@@ -97,6 +97,16 @@ checksum = "sha256:a1a6709a90d0e83a8ad8108df9a1aeec7e9d33127670e5a4ccbe244125a79
 url = "https://github.com/opentofu/opentofu/releases/download/v1.13.11/tofu_1.13.11_linux_amd64.tar.gz"
 url_api = "https://api.github.com/repos/opentofu/opentofu/releases/assets/813176762"
 
+[[tools."aqua:opentofu/tofu-ls"]]
+version = "0.5.3"
+backend = "aqua:opentofu/tofu-ls"
+specifiers = ["latest"]
+
+[tools."aqua:opentofu/tofu-ls"."platforms.linux-x64"]
+checksum = "sha256:ccf8d85881f493483c9c20ac010d320bf455fdc9dcc39ba0af515206cb488460"
+url = "https://github.com/opentofu/tofu-ls/releases/download/v0.5.3/tofu-ls_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/opentofu/tofu-ls/releases/assets/470198138"
+
 [[tools."aqua:sharkdp/fd"]]
 version = "10.5.2"
 backend = "aqua:sharkdp/fd"
