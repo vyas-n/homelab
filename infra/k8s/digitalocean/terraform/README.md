@@ -21,15 +21,15 @@
 
 ## Modules
 
-| Name                    | Source                          | Version |
-|-------------------------|---------------------------------|---------|
-| argo\_cd                | ./modules/argo-cd               | n/a     |
-| argo\_rollouts          | ./modules/argo-rollouts         | n/a     |
-| cert\_manager           | ./modules/cert-manager          | n/a     |
-| kargo                   | ./modules/kargo                 | n/a     |
-| kube\_prometheus\_stack | ./modules/kube-prometheus-stack | n/a     |
-| metrics\_server         | ./modules/metrics-server        | n/a     |
-| tailscale\_operator     | ./modules/tailscale-operator    | n/a     |
+| Name                    | Source                                                   | Version |
+|-------------------------|----------------------------------------------------------|---------|
+| argo\_cd                | ../../../../artifacts/modules/helm/argo-cd               | n/a     |
+| argo\_rollouts          | ../../../../artifacts/modules/helm/argo-rollouts         | n/a     |
+| cert\_manager           | ../../../../artifacts/modules/helm/cert-manager          | n/a     |
+| kargo                   | ../../../../artifacts/modules/helm/kargo                 | n/a     |
+| kube\_prometheus\_stack | ../../../../artifacts/modules/helm/kube-prometheus-stack | n/a     |
+| metrics\_server         | ../../../../artifacts/modules/helm/metrics-server        | n/a     |
+| tailscale\_operator     | ../../../../artifacts/modules/helm/tailscale-operator    | n/a     |
 
 ## Resources
 

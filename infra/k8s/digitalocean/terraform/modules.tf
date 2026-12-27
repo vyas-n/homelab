@@ -1,6 +1,6 @@
 
 module "argo_cd" {
-  source = "./modules/argo-cd"
+  source = "../../../../artifacts/modules/helm/argo-cd"
 
   kubernetes_namespace = kubernetes_namespace_v1.ns["argo-cd"].id
   ingress_annotations  = module.tailscale_operator.ingress_annotations
@@ -10,7 +10,7 @@ module "argo_cd" {
 }
 
 module "argo_rollouts" {
-  source = "./modules/argo-rollouts"
+  source = "../../../../artifacts/modules/helm/argo-rollouts"
 
   kubernetes_namespace = kubernetes_namespace_v1.ns["argo-rollouts"].id
   ingress_annotations  = module.tailscale_operator.ingress_annotations
@@ -20,19 +20,19 @@ module "argo_rollouts" {
 }
 
 module "tailscale_operator" {
-  source = "./modules/tailscale-operator"
+  source = "../../../../artifacts/modules/helm/tailscale-operator"
 
   kubernetes_namespace = kubernetes_namespace_v1.ns["tailscale"].id
 }
 
 module "cert_manager" {
-  source = "./modules/cert-manager"
+  source = "../../../../artifacts/modules/helm/cert-manager"
 
   kubernetes_namespace = kubernetes_namespace_v1.ns["cert-manager"].id
 }
 
 module "kargo" {
-  source = "./modules/kargo"
+  source = "../../../../artifacts/modules/helm/kargo"
 
   kubernetes_namespace = kubernetes_namespace_v1.ns["kargo"].id
   ingress_annotations  = module.tailscale_operator.ingress_annotations
@@ -49,7 +49,7 @@ module "kargo" {
 }
 
 module "kube_prometheus_stack" {
-  source = "./modules/kube-prometheus-stack"
+  source = "../../../../artifacts/modules/helm/kube-prometheus-stack"
 
   storage_class_name = "do-block-storage"
 
@@ -70,7 +70,7 @@ module "kube_prometheus_stack" {
 }
 
 module "metrics_server" {
-  source = "./modules/metrics-server"
+  source = "../../../../artifacts/modules/helm/metrics-server"
 
   kubernetes_namespace = kubernetes_namespace_v1.ns["metrics-server"].id
 
