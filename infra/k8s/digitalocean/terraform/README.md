@@ -36,13 +36,7 @@
 | Name                                                                                                                                                    | Type        |
 |---------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
 | [kubernetes_manifest.homepage_kargo_project](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest)               | resource    |
-| [kubernetes_namespace_v1.argo_cd](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                      | resource    |
-| [kubernetes_namespace_v1.argo_rollouts](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                | resource    |
-| [kubernetes_namespace_v1.cert_manager](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                 | resource    |
-| [kubernetes_namespace_v1.kargo](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                        | resource    |
-| [kubernetes_namespace_v1.kube_prometheus_stack](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)        | resource    |
-| [kubernetes_namespace_v1.metrics_server](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)               | resource    |
-| [kubernetes_namespace_v1.tailscale](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                    | resource    |
+| [kubernetes_namespace_v1.ns](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                           | resource    |
 | [digitalocean_kubernetes_cluster.do_k8s](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/data-sources/kubernetes_cluster) | data source |
 
 ## Outputs

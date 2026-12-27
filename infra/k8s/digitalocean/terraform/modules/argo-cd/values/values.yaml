@@ -10,16 +10,37 @@ redis-ha:
 
 controller:
   replicas: 1
-
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi
+dex:
+  initImage:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
 server:
   autoscaling:
     enabled: true
     minReplicas: 1
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi
 
 repoServer:
   autoscaling:
     enabled: true
     minReplicas: 1
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi
 
 applicationSet:
   replicas: 1

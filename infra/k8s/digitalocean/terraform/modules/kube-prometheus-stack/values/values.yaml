@@ -1,5 +1,35 @@
 ---
 grafana:
   sidecar:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 50Mi
     dashboards:
       enableNewTablePanelSyntax: true
+  downloadDashboards:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 50Mi
+  resources:
+    requests:
+      cpu: 10m
+      memory: 50Mi
+
+prometheusOperator:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 50Mi
+prometheus:
+  prometheusSpec:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 300Mi
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 32Mi

@@ -2,7 +2,7 @@
 module "argo_cd" {
   source = "./modules/argo-cd"
 
-  kubernetes_namespace = kubernetes_namespace_v1.argo_cd.id
+  kubernetes_namespace = kubernetes_namespace_v1.ns["argo-cd"].id
   ingress_annotations  = module.tailscale_operator.ingress_annotations
   ingress_class        = module.tailscale_operator.ingress_class
   ingress_host         = "argocd-do"
@@ -12,7 +12,7 @@ module "argo_cd" {
 module "argo_rollouts" {
   source = "./modules/argo-rollouts"
 
-  kubernetes_namespace = kubernetes_namespace_v1.argo_rollouts.id
+  kubernetes_namespace = kubernetes_namespace_v1.ns["argo-rollouts"].id
   ingress_annotations  = module.tailscale_operator.ingress_annotations
   ingress_class        = module.tailscale_operator.ingress_class
   ingress_host         = "argo-rollouts-do"
@@ -22,19 +22,19 @@ module "argo_rollouts" {
 module "tailscale_operator" {
   source = "./modules/tailscale-operator"
 
-  kubernetes_namespace = kubernetes_namespace_v1.tailscale.id
+  kubernetes_namespace = kubernetes_namespace_v1.ns["tailscale"].id
 }
 
 module "cert_manager" {
   source = "./modules/cert-manager"
 
-  kubernetes_namespace = kubernetes_namespace_v1.cert_manager.id
+  kubernetes_namespace = kubernetes_namespace_v1.ns["cert-manager"].id
 }
 
 module "kargo" {
   source = "./modules/kargo"
 
-  kubernetes_namespace = kubernetes_namespace_v1.kargo.id
+  kubernetes_namespace = kubernetes_namespace_v1.ns["kargo"].id
   ingress_annotations  = module.tailscale_operator.ingress_annotations
   ingress_class        = module.tailscale_operator.ingress_class
   ingress_host         = "kargo-do"
@@ -53,7 +53,7 @@ module "kube_prometheus_stack" {
 
   storage_class_name = "do-block-storage"
 
-  kubernetes_namespace = kubernetes_namespace_v1.kube_prometheus_stack.id
+  kubernetes_namespace = kubernetes_namespace_v1.ns["kube-prometheus-stack"].id
   ingress_annotations  = module.tailscale_operator.ingress_annotations
   ingress_class        = module.tailscale_operator.ingress_class
   ingress_hosts = {
@@ -72,7 +72,7 @@ module "kube_prometheus_stack" {
 module "metrics_server" {
   source = "./modules/metrics-server"
 
-  kubernetes_namespace = kubernetes_namespace_v1.metrics_server.id
+  kubernetes_namespace = kubernetes_namespace_v1.ns["metrics-server"].id
 
   depends_on = [
     module.cert_manager,
