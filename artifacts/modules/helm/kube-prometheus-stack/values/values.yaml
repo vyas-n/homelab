@@ -1,35 +1,45 @@
 ---
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
 grafana:
   sidecar:
     resources:
       requests:
         cpu: 10m
-        memory: 50Mi
+        memory: 64Mi
     dashboards:
       enableNewTablePanelSyntax: true
   downloadDashboards:
     resources:
       requests:
         cpu: 10m
-        memory: 50Mi
+        memory: 64Mi
   resources:
     requests:
       cpu: 10m
-      memory: 50Mi
-
+      memory: 768Mi
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi
 prometheusOperator:
   resources:
     requests:
       cpu: 10m
-      memory: 50Mi
+      memory: 64Mi
 prometheus:
   prometheusSpec:
     resources:
       requests:
         cpu: 10m
-        memory: 300Mi
+        memory: 512Mi
 kube-state-metrics:
   resources:
     requests:
       cpu: 10m
-      memory: 32Mi
+      memory: 64Mi

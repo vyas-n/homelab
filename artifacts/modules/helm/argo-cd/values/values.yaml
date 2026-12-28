@@ -4,6 +4,11 @@ crds:
 configs:
   params:
     server.insecure: true
+redis:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi
 
 redis-ha:
   enabled: false
@@ -23,24 +28,36 @@ dex:
   resources:
     requests:
       cpu: 10m
-      memory: 32Mi
+      memory: 128Mi
 server:
   autoscaling:
     enabled: true
     minReplicas: 1
+    targetCPUUtilizationPercentage: 60
+    targetMemoryUtilizationPercentage: 80
+  resources:
+    requests:
+      cpu: 10m
+      memory: 128Mi
+repoServer:
+  autoscaling:
+    enabled: true
+    minReplicas: 1
+    targetCPUUtilizationPercentage: 60
+    targetMemoryUtilizationPercentage: 80
+  resources:
+    requests:
+      cpu: 10m
+      memory: 128Mi
+applicationSet:
+  replicas: 1
   resources:
     requests:
       cpu: 10m
       memory: 64Mi
 
-repoServer:
-  autoscaling:
-    enabled: true
-    minReplicas: 1
+notifications:
   resources:
     requests:
       cpu: 10m
-      memory: 32Mi
-
-applicationSet:
-  replicas: 1
+      memory: 64Mi

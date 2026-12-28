@@ -28,6 +28,7 @@
 | cert\_manager           | ../../../../artifacts/modules/helm/cert-manager          | n/a     |
 | kargo                   | ../../../../artifacts/modules/helm/kargo                 | n/a     |
 | kube\_prometheus\_stack | ../../../../artifacts/modules/helm/kube-prometheus-stack | n/a     |
+| kyverno                 | ../../../../artifacts/modules/helm/kyverno               | n/a     |
 | metrics\_server         | ../../../../artifacts/modules/helm/metrics-server        | n/a     |
 | tailscale\_operator     | ../../../../artifacts/modules/helm/tailscale-operator    | n/a     |
 

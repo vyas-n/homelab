@@ -1,0 +1,12 @@
+---
+admissionController:
+  container:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 64Mi
+backgroundController:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi

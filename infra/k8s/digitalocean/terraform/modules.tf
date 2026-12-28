@@ -78,3 +78,11 @@ module "metrics_server" {
     module.cert_manager,
   ]
 }
+
+module "kyverno" {
+  source = "../../../../artifacts/modules/helm/kyverno"
+
+  kubernetes_namespace = kubernetes_namespace_v1.ns["kyverno"].id
+
+  depends_on = []
+}

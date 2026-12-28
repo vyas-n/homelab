@@ -32,12 +32,19 @@ resource "helm_release" "tailscale_operator" {
   lint       = true
   wait       = true
 
-  values = [yamlencode({
-    ingressClass = {
-      name    = var.ingress_class
-      enabled = true
-    }
-  })]
+  values = concat(
+    [
+      # Sort the fileset to preserve the ordering of the values files
+      for file in sort(fileset(path.module, "values/*.{yaml,yml}")) :
+      # Decode & encode to remove yaml comments & formatting from diff calculations
+      yamlencode(yamldecode(file("${path.module}/${file}")))
+      ], [yamlencode({
+        ingressClass = {
+          name    = var.ingress_class
+          enabled = true
+        }
+    })]
+  )
 
   depends_on = [kubernetes_secret_v1.operator_oauth]
 }

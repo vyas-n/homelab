@@ -78,7 +78,7 @@ Terraform workspaces are located in [infra/](infra/)
 
 Terraform modules are either in:
 
-- The top-level [modules/](modules/) directory
+- The top-level [artifacts/modules/](artifacts/modules/) directory
   > if the module can be used across different terraform workspaces
 - As subfolders within an existing terraform workspace in [infra/](infra/)
   > if the module is non-portable and only meant to organize code within a single workspace
@@ -89,15 +89,16 @@ Terraform workspaces / modules:
 <!-- glob ./**/*.tf | path dirname | uniq | each {|| $in | path relative-to (pwd) } | each {|| $"[($in)]\(($in)\)"} | sort | to yaml | str replace --all "\"" "" -->
 <!-- TODO: automatically generate this list via `mise run docs` -->
 
+- [artifacts/modules/helm/argo-cd](artifacts/modules/helm/argo-cd)
+- [artifacts/modules/helm/argo-rollouts](artifacts/modules/helm/argo-rollouts)
+- [artifacts/modules/helm/cert-manager](artifacts/modules/helm/cert-manager)
+- [artifacts/modules/helm/kargo](artifacts/modules/helm/kargo)
+- [artifacts/modules/helm/kube-prometheus-stack](artifacts/modules/helm/kube-prometheus-stack)
+- [artifacts/modules/helm/kyverno](artifacts/modules/helm/kyverno)
+- [artifacts/modules/helm/metrics-server](artifacts/modules/helm/metrics-server)
+- [artifacts/modules/helm/tailscale-operator](artifacts/modules/helm/tailscale-operator)
 - [infra/digitalocean/nyc3/terraform](infra/digitalocean/nyc3/terraform)
 - [infra/digitalocean/terraform](infra/digitalocean/terraform)
-- [infra/k8s/digitalocean/terraform/modules/argo-cd](infra/k8s/digitalocean/terraform/modules/argo-cd)
-- [infra/k8s/digitalocean/terraform/modules/argo-rollouts](infra/k8s/digitalocean/terraform/modules/argo-rollouts)
-- [infra/k8s/digitalocean/terraform/modules/cert-manager](infra/k8s/digitalocean/terraform/modules/cert-manager)
-- [infra/k8s/digitalocean/terraform/modules/kargo](infra/k8s/digitalocean/terraform/modules/kargo)
-- [infra/k8s/digitalocean/terraform/modules/kube-prometheus-stack](infra/k8s/digitalocean/terraform/modules/kube-prometheus-stack)
-- [infra/k8s/digitalocean/terraform/modules/metrics-server](infra/k8s/digitalocean/terraform/modules/metrics-server)
-- [infra/k8s/digitalocean/terraform/modules/tailscale-operator](infra/k8s/digitalocean/terraform/modules/tailscale-operator)
 - [infra/k8s/digitalocean/terraform](infra/k8s/digitalocean/terraform)
 - [infra/k8s/homezone/terraform/modules/cilium](infra/k8s/homezone/terraform/modules/cilium)
 - [infra/k8s/homezone/terraform/modules/cluster_operators](infra/k8s/homezone/terraform/modules/cluster_operators)
