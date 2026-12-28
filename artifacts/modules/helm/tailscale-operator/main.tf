@@ -49,6 +49,37 @@ resource "helm_release" "tailscale_operator" {
   depends_on = [kubernetes_secret_v1.operator_oauth]
 }
 
+resource "kubectl_manifest" "tailscale_proxy_class" {
+  yaml_body = yamlencode({
+    apiVersion = "tailscale.com/v1alpha1"
+    kind       = "ProxyClass"
+    metadata = {
+      name      = "ts-proxies"
+      namespace = var.kubernetes_namespace
+    }
+    spec = {
+      metrics = {
+        enable = true
+        serviceMonitor = {
+          enable = true
+        }
+      }
+      statefulSet = {
+        pod = {
+          tailscaleContainer = {
+            resources = {
+              requests = {
+                cpu    = "10m"
+                memory = "64Mi"
+              }
+            }
+          }
+        }
+      }
+    }
+  })
+}
+
 resource "kubectl_manifest" "tailscale_ingress_proxy_group" {
   yaml_body = yamlencode({
     apiVersion = "tailscale.com/v1alpha1"
@@ -58,15 +89,16 @@ resource "kubectl_manifest" "tailscale_ingress_proxy_group" {
       namespace = var.kubernetes_namespace
     }
     spec = {
-      type     = "ingress"
-      replicas = 2
+      proxyClass = "ts-proxies"
+      type       = "ingress"
+      replicas   = 2
     }
   })
 
   wait              = true
   server_side_apply = true
 
-  depends_on = [helm_release.tailscale_operator]
+  depends_on = [helm_release.tailscale_operator, kubectl_manifest.tailscale_proxy_class]
 }
 
 resource "kubectl_manifest" "tailscale_egress_proxy_group" {
@@ -78,15 +110,16 @@ resource "kubectl_manifest" "tailscale_egress_proxy_group" {
       namespace = var.kubernetes_namespace
     }
     spec = {
-      type     = "egress"
-      replicas = 2
+      proxyClass = "ts-proxies"
+      type       = "egress"
+      replicas   = 2
     }
   })
 
   wait              = true
   server_side_apply = true
 
-  depends_on = [helm_release.tailscale_operator]
+  depends_on = [helm_release.tailscale_operator, kubectl_manifest.tailscale_proxy_class]
 }
 
 resource "kubernetes_manifest" "tailscale_dns_nameserver" {
