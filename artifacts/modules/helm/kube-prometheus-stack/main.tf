@@ -21,7 +21,7 @@ resource "helm_release" "kube_prometheus_stack" {
   repository = "oci://ghcr.io/prometheus-community/charts"
   name       = "kube-prometheus-stack"
   namespace  = var.kubernetes_namespace
-  version    = "96.9.1"
+  version    = "96.11.0"
   lint       = true
   wait       = true
 
@@ -50,12 +50,18 @@ resource "helm_release" "kube_prometheus_stack" {
             }]
           }
           persistence = {
-            enabled          = true
-            type             = "sts"
             storageClassName = var.storage_class_name
-            accessModes      = ["ReadWriteOnce"]
-            size             = "20Gi"
-            finalizers       = ["kubernetes.io/pvc-protection"]
+          }
+        }
+        prometheus = {
+          prometheusSpec = {
+            storageSpec = {
+              volumeClaimTemplate = {
+                spec = {
+                  storageClassName = var.storage_class_name
+                }
+              }
+            }
           }
         }
     })]

@@ -11,7 +11,7 @@ terraform {
     }
 
     bucket = "tfstates"
-    key    = "github.com/vyas-n/homelab/infra/k8s/digitalocean/terraform"
+    key    = "github.com/vyas-n/homelab/infra/roots/do-k8s"
 
     skip_credentials_validation = true
     skip_requesting_account_id  = true
@@ -23,6 +23,10 @@ terraform {
     use_lockfile = true
   }
   required_providers {
+    argocd = {
+      source  = "argoproj-labs/argocd"
+      version = ">= 7.18.0"
+    }
     digitalocean = {
       source  = "digitalocean/digitalocean"
       version = ">= 2.67.0"
@@ -85,3 +89,14 @@ provider "kubectl" {
 provider "random" {}
 
 provider "tailscale" {}
+
+provider "argocd" {
+  port_forward_with_namespace = "argo-cd"
+  kubernetes = {
+    host  = data.digitalocean_kubernetes_cluster.do_k8s.endpoint
+    token = data.digitalocean_kubernetes_cluster.do_k8s.kube_config[0].token
+    cluster_ca_certificate = base64decode(
+      data.digitalocean_kubernetes_cluster.do_k8s.kube_config[0].cluster_ca_certificate
+    )
+  }
+}

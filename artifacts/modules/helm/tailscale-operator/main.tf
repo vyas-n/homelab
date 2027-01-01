@@ -54,7 +54,7 @@ resource "kubectl_manifest" "tailscale_proxy_class" {
     apiVersion = "tailscale.com/v1alpha1"
     kind       = "ProxyClass"
     metadata = {
-      name      = "ts-proxies"
+      name      = var.tailscale_proxy_class_name
       namespace = var.kubernetes_namespace
     }
     spec = {
@@ -89,7 +89,7 @@ resource "kubectl_manifest" "tailscale_ingress_proxy_group" {
       namespace = var.kubernetes_namespace
     }
     spec = {
-      proxyClass = "ts-proxies"
+      proxyClass = kubectl_manifest.tailscale_proxy_class.name
       type       = "ingress"
       replicas   = 2
     }
@@ -110,7 +110,7 @@ resource "kubectl_manifest" "tailscale_egress_proxy_group" {
       namespace = var.kubernetes_namespace
     }
     spec = {
-      proxyClass = "ts-proxies"
+      proxyClass = kubectl_manifest.tailscale_proxy_class.name
       type       = "egress"
       replicas   = 2
     }
@@ -133,7 +133,8 @@ resource "kubernetes_manifest" "tailscale_dns_nameserver" {
       nameserver = {
         image = {
           repo : "tailscale/k8s-nameserver"
-          tag : "unstable"
+          # ref: https://hub.docker.com/r/tailscale/k8s-nameserver/tags
+          tag : "unstable-v1.107.299"
         }
       }
     }

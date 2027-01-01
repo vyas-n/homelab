@@ -7,6 +7,11 @@ variable "ingress_class" {
   default = "tailscale"
 }
 
+variable "tailscale_proxy_class_name" {
+  type    = string
+  default = "ts-proxies"
+}
+
 variable "tailscale_ingress_proxy_group" {
   type    = string
   default = "ingress-proxies"

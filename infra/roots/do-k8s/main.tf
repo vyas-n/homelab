@@ -8,6 +8,7 @@ resource "kubernetes_namespace_v1" "ns" {
     kube-prometheus-stack = {}
     kyverno               = {}
     metrics-server        = {}
+    policy-reporter       = {}
     tailscale             = {}
   }
 
