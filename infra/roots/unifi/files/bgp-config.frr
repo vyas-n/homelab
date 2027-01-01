@@ -4,10 +4,6 @@
 # - https://medium.com/@rob.de.graaf88/having-fun-with-cilium-bgp-talos-and-unifi-cloud-gateway-ultra-111ffb39757e
 # - https://help.ui.com/hc/en-us/articles/16271338193559-UniFi-Border-Gateway-Protocol-BGP
 
-# TODO: automatically upload this to Unifi Gateway settings page when it changes
-# ref:
-# - https://unifi.ui.com/consoles/0CEA144D1F27000000000871A9680000000008E4BFA800000000671C5D48:243437069/network/default/settings/policy-table/routing
-
 router bgp 65510
  bgp ebgp-requires-policy
  bgp router-id 192.168.2.1
