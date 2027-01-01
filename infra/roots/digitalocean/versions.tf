@@ -1,5 +1,5 @@
 /*
- * # DigitalOcean NYC3 Root
+ * # DigitalOcean Root
  *
 */
 
@@ -11,7 +11,7 @@ terraform {
     }
 
     bucket = "tfstates"
-    key    = "github.com/vyas-n/homelab/infra/digitalocean/nyc3/terraform"
+    key    = "github.com/vyas-n/homelab/infra/roots/digitalocean"
 
     skip_credentials_validation = true
     skip_requesting_account_id  = true

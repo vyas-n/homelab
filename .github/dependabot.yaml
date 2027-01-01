@@ -51,13 +51,13 @@ updates:
   - package-ecosystem: terraform
     directories:
       - infra/digitalocean/**/terraform
-      - infra/k8s/**/terraform
       - infra/k8s/**/modules/*
-      - infra/proxmox/**/terraform
       - infra/proxmox/**/modules/*
-      - infra/tailscale/terraform
+      - infra/proxmox/**/terraform
+      - infra/roots/do-k8s
+      - infra/roots/tailscale
+      - infra/roots/unifi
       - infra/tfcloud/terraform
-      - infra/unifi/terraform
     schedule:
       interval: weekly
     cooldown:

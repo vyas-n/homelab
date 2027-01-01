@@ -1,4 +1,4 @@
-# DigitalOcean NYC3 Root
+# DigitalOcean Root
 
 ## Requirements
 
@@ -11,7 +11,7 @@
 
 | Name         | Version |
 |--------------|---------|
-| digitalocean | 2.113.0 |
+| digitalocean | 2.115.0 |
 
 ## Resources
 
@@ -23,11 +23,5 @@
 | [digitalocean_project.bedrock](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/resources/project)                           | resource    |
 | [digitalocean_project_resources.bedrock](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/resources/project_resources)       | resource    |
 | [digitalocean_kubernetes_versions.do_k8s](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/data-sources/kubernetes_versions) | data source |
-
-## Outputs
-
-| Name                              | Description                                                              |
-|-----------------------------------|--------------------------------------------------------------------------|
-| do\_k8s\_cluster\_ca\_certificate | The public certificate for the cluster's certificate authority.          |
-| do\_k8s\_host                     | The URL of the API server on the Kubernetes control plane.               |
-| do\_k8s\_token                    | The DigitalOcean API access token used by clients to access the cluster. |
+| [digitalocean_project.default](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/data-sources/project)                        | data source |
+| [digitalocean_ssh_key.vyas_fast_key_1](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/data-sources/ssh_key)                | data source |
