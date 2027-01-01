@@ -22,17 +22,16 @@
 
 ## Modules
 
-| Name                    | Source                                                | Version |
-|-------------------------|-------------------------------------------------------|---------|
-| argo\_cd                | ../../../artifacts/modules/helm/argo-cd               | n/a     |
-| argo\_rollouts          | ../../../artifacts/modules/helm/argo-rollouts         | n/a     |
-| cert\_manager           | ../../../artifacts/modules/helm/cert-manager          | n/a     |
-| kargo                   | ../../../artifacts/modules/helm/kargo                 | n/a     |
-| kube\_prometheus\_stack | ../../../artifacts/modules/helm/kube-prometheus-stack | n/a     |
-| kyverno                 | ../../../artifacts/modules/helm/kyverno               | n/a     |
-| metrics\_server         | ../../../artifacts/modules/helm/metrics-server        | n/a     |
-| policy\_reporter        | ../../../artifacts/modules/helm/policy-reporter       | n/a     |
-| tailscale\_operator     | ../../../artifacts/modules/helm/tailscale-operator    | n/a     |
+| Name                    | Source                                                    | Version |
+|-------------------------|-----------------------------------------------------------|---------|
+| argo\_cd                | ../../../artifacts/modules/helm/argo-cd                   | n/a     |
+| argo\_rollouts          | ../../../artifacts/modules/helm/argo-rollouts             | n/a     |
+| cert\_manager           | ../../../artifacts/modules/helm/cert-manager              | n/a     |
+| kube\_prometheus\_stack | ../../../artifacts/modules/helm/kube-prometheus-stack/hub | n/a     |
+| kyverno                 | ../../../artifacts/modules/helm/kyverno                   | n/a     |
+| metrics\_server         | ../../../artifacts/modules/helm/metrics-server            | n/a     |
+| policy\_reporter        | ../../../artifacts/modules/helm/policy-reporter           | n/a     |
+| tailscale\_operator     | ../../../artifacts/modules/helm/tailscale-operator        | n/a     |
 
 ## Resources
 
@@ -45,5 +44,4 @@
 
 | Name                    | Description |
 |-------------------------|-------------|
-| kargo                   | n/a         |
 | kube\_prometheus\_stack | n/a         |

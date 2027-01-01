@@ -25,19 +25,18 @@ minimum_release_age = "7d"
 "aqua:cert-manager/cmctl" = "latest"
 "aqua:cli/cli" = "latest"
 "aqua:dprint/dprint" = "latest"
+"aqua:helm/helm" = "latest"
 "aqua:j178/prek" = "latest"
 "aqua:k0sproject/k0sctl" = "latest"
+"aqua:k3d-io/k3d" = "latest"
 "aqua:opentofu/opentofu" = "latest"
 "aqua:opentofu/tofu-ls" = "latest"
 "aqua:sharkdp/fd" = "latest"
 "aqua:terraform-docs/terraform-docs" = "latest"
 "aqua:terraform-linters/tflint" = "latest"
+"aqua:yannh/kubeconform" = "latest"
 "aqua:zizmorcore/zizmor" = "latest"
 
-## 3rd Preferred
-"github:akuity/kargo" = "1.11.4"
-
 ## Language Specific Packages
-"npm:prettier" = "latest"
 "npm:markdown-table-formatter" = "latest"
 "npm:@devcontainers/cli" = "latest"

@@ -16,7 +16,9 @@ hooks = [
   { id = "check-symlinks" },
   { id = "check-shebang-scripts-are-executable" },
   { id = "check-toml" },
-  { id = "check-yaml", args = ["--allow-multiple-documents"] },
+  { id = "check-yaml", args = [
+    "--allow-multiple-documents",
+  ], exclude = { glob = "artifacts/helm/*/templates/**" } },
   { id = "destroyed-symlinks" },
   { id = "detect-private-key" },
   { id = "end-of-file-fixer", exclude = "custom.css" },

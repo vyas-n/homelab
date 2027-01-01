@@ -8,7 +8,6 @@ run = [
   "mise fmt",
   "just --fmt --unstable",
   "tofu fmt --recursive .",
-  "prettier --write .",
   "dprint fmt",
   "markdown-table-formatter **/*.md",
 ]

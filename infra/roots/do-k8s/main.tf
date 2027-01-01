@@ -4,7 +4,6 @@ resource "kubernetes_namespace_v1" "ns" {
     argo-cd               = {}
     argo-rollouts         = {}
     cert-manager          = {}
-    kargo                 = {}
     kube-prometheus-stack = {}
     kyverno               = {}
     metrics-server        = {}

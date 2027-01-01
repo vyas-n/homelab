@@ -31,24 +31,8 @@ module "cert_manager" {
   kubernetes_namespace = kubernetes_namespace_v1.ns["cert-manager"].id
 }
 
-module "kargo" {
-  source = "../../../artifacts/modules/helm/kargo"
-
-  kubernetes_namespace = kubernetes_namespace_v1.ns["kargo"].id
-  ingress_annotations  = module.tailscale_operator.ingress_annotations
-  ingress_class        = module.tailscale_operator.ingress_class
-  ingress_domain       = "kargo-do.tail5c72f1.ts.net"
-
-  # https://docs.kargo.io/operator-guide/basic-installation#prerequisites
-  depends_on = [
-    module.cert_manager,
-    module.argo_cd,
-    module.argo_rollouts
-  ]
-}
-
 module "kube_prometheus_stack" {
-  source = "../../../artifacts/modules/helm/kube-prometheus-stack"
+  source = "../../../artifacts/modules/helm/kube-prometheus-stack/hub"
 
   storage_class_name = "do-block-storage"
 

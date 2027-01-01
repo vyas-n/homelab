@@ -66,6 +66,15 @@ url = "https://github.com/dprint/dprint/releases/download/0.67.1/dprint-x86_64-u
 url_api = "https://api.github.com/repos/dprint/dprint/releases/assets/872117657"
 provenance = "github-attestations"
 
+[[tools."aqua:helm/helm"]]
+version = "4.3.3"
+backend = "aqua:helm/helm"
+specifiers = ["latest"]
+
+[tools."aqua:helm/helm"."platforms.linux-x64"]
+checksum = "sha256:6cdf79e68da335e67f615c89c9ff090ff4733dbfef5ee8fd5f93ffbdd7460656"
+url = "https://get.helm.sh/helm-v4.3.3-linux-amd64.tar.gz"
+
 [[tools."aqua:j178/prek"]]
 version = "0.6.1"
 backend = "aqua:j178/prek"
@@ -86,6 +95,17 @@ specifiers = ["latest"]
 checksum = "sha256:ae004109ef3e6af43ab15a88d755d593951101849fee018a64b6401c647561ff"
 url = "https://github.com/k0sproject/k0sctl/releases/download/v0.35.0/k0sctl-linux-amd64"
 url_api = "https://api.github.com/repos/k0sproject/k0sctl/releases/assets/854264818"
+
+[[tools."aqua:k3d-io/k3d"]]
+version = "5.9.0"
+backend = "aqua:k3d-io/k3d"
+specifiers = ["latest"]
+
+[tools."aqua:k3d-io/k3d"."platforms.linux-x64"]
+checksum = "sha256:06d8f25bc3a971c4eb29e0ff08429b180402db0f4dec838c9eac427e296800a0"
+checksum_source = "mise-versions"
+url = "https://github.com/k3d-io/k3d/releases/download/v5.9.0/k3d-linux-amd64"
+url_api = "https://api.github.com/repos/k3d-io/k3d/releases/assets/436305793"
 
 [[tools."aqua:opentofu/opentofu"]]
 version = "1.13.11"
@@ -140,6 +160,16 @@ url = "https://github.com/terraform-linters/tflint/releases/download/v0.66.0/tfl
 url_api = "https://api.github.com/repos/terraform-linters/tflint/releases/assets/724464090"
 provenance = "github-attestations"
 
+[[tools."aqua:yannh/kubeconform"]]
+version = "0.8.0"
+backend = "aqua:yannh/kubeconform"
+specifiers = ["latest"]
+
+[tools."aqua:yannh/kubeconform"."platforms.linux-x64"]
+checksum = "sha256:9bc2bffbf71f261128533edaf912153948b7ff238f9a531ae6d34466ec287883"
+url = "https://github.com/yannh/kubeconform/releases/download/v0.8.0/kubeconform-linux-amd64.tar.gz"
+url_api = "https://api.github.com/repos/yannh/kubeconform/releases/assets/438612666"
+
 [[tools."aqua:zizmorcore/zizmor"]]
 version = "1.33.1"
 backend = "aqua:zizmorcore/zizmor"
@@ -172,19 +202,6 @@ url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64
 checksum = "sha256:96fb94108eed872ff623ed39007d6b5699a83a5d0086fcfba84921c18145e3e6"
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-linux-x64-musl-baseline.zip"
 
-[[tools."github:akuity/kargo"]]
-version = "1.11.4"
-backend = "github:akuity/kargo"
-specifiers = ["1.11.4"]
-
-[tools."github:akuity/kargo"."platforms.linux-x64"]
-checksum = "sha256:41fb24232e963672ec8033be5c122400f04f0b2c6f3bd4eeb85aedbdf821dcd6"
-url = "https://github.com/akuity/kargo/releases/download/v1.11.4/kargo-linux-amd64"
-url_api = "https://api.github.com/repos/akuity/kargo/releases/assets/543487737"
-
-[tools."github:akuity/kargo"."platforms.linux-x64".provenance.slsa]
-url = "https://github.com/akuity/kargo/releases/download/v1.11.4/kargo-cli.intoto.jsonl"
-
 [[tools.node]]
 version = "26.15.0"
 backend = "core:node"
@@ -202,11 +219,6 @@ specifiers = ["latest"]
 [[tools."npm:markdown-table-formatter"]]
 version = "2.1.0"
 backend = "npm:markdown-table-formatter"
-specifiers = ["latest"]
-
-[[tools."npm:prettier"]]
-version = "3.10.2"
-backend = "npm:prettier"
 specifiers = ["latest"]
 
 [[tools."packslip:github.com/jdx/fnox"]]
