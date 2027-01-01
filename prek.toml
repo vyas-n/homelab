@@ -60,3 +60,11 @@ language = "system"
 entry = "mise lock"
 files = { glob = ".config/mise/*" }
 pass_filenames = false
+
+[[repos.hooks]]
+id = "lint"
+name = "lint"
+language = "system"
+entry = "mise run lint"
+types = ["terraform", "yaml"]
+pass_filenames = false

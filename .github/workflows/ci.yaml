@@ -28,9 +28,7 @@ jobs:
     permissions:
       security-events: write # required to upload MegaLinter report as sarif to GitHub Advanced Security
       packages: read # required to fetch internal or private CodeQL packs
-      # MegaLinter permissions
-      checks: write
-      pull-requests: write
+      checks: write # MegaLinter uses this to add individual status msgs per-linter
       contents: read
     steps:
       - uses: actions/checkout@v7.0.1
@@ -74,6 +72,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/cache@v6.1.0
         with:
           path: ~/.local/share/mise

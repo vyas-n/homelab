@@ -9,6 +9,11 @@ rule "terraform_unused_declarations" {
   enabled = false
 }
 
+# This rule is dumb, any comment style should work
+rule "terraform_comment_syntax" {
+  enabled = false
+}
+
 # Not needed since terraform versions are managed by Terraform Cloud.
 rule "terraform_required_version" {
   enabled = false
