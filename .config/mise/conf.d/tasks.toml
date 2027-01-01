@@ -1,21 +1,6 @@
 [tasks.check]
 run = ["prek run --all-files"]
 
-[tasks.docs]
-depends_post = ["format"]
-run = '''
-    #!/usr/bin/env nu
-
-    glob infra/**/*.tf
-    | path dirname
-    | uniq
-    | par-each {|tf_directory|
-        terraform-docs markdown $tf_directory
-    }
-'''
-sources = ["**/*.tf", "**/.terraform.lock.hcl"]
-outputs = ["**/README.md"]
-
 [tasks.format]
 alias = ["fmt"]
 depends = ["docs"]
@@ -27,25 +12,6 @@ run = [
   "dprint fmt",
   "markdown-table-formatter **/*.md",
 ]
-
-[tasks.validate]
-run = '''
-    #!/usr/bin/env nu
-
-    glob infra/**/*/.terraform.lock.hcl
-    | path dirname
-    | uniq
-    | par-each {|tf_directory|
-        tofu -chdir=($tf_directory) validate
-    }
-'''
-
-[tasks.lint]
-run = '''
-    #!/usr/bin/env nu
-
-    tflint --recursive --config=($env.PWD)/.tflint.hcl
-'''
 
 [tasks.ci]
 depends = ["check", "format", "lint", "setup", "validate"]

@@ -1,0 +1,19 @@
+---
+resources:
+  requests:
+    cpu: 10m
+    memory: 64Mi
+emailReports:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi
+ui:
+  enabled: true
+  resources:
+    requests:
+      cpu: 10m
+      memory: 64Mi
+plugin:
+  kyverno:
+    enabled: true

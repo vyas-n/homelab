@@ -1,0 +1,9 @@
+# Terraform provider
+[secrets.DIGITALOCEAN_TOKEN]
+provider = "onepass_private"
+value = "DigitalOcean-PAT/token"
+
+# Tailscale provider
+[secrets.TAILSCALE_API_KEY]
+provider = "onepass"
+value = "Tailscale API Token/credential"

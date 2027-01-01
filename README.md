@@ -78,7 +78,7 @@ Terraform workspaces are located in [infra/](infra/)
 
 Terraform modules are either in:
 
-- The top-level [modules/](modules/) directory
+- The top-level [artifacts/modules/](artifacts/modules/) directory
   > if the module can be used across different terraform workspaces
 - As subfolders within an existing terraform workspace in [infra/](infra/)
   > if the module is non-portable and only meant to organize code within a single workspace
@@ -86,25 +86,33 @@ Terraform modules are either in:
 Terraform workspaces / modules:
 
 <!-- This list is generated from the following nushell script -->
-<!-- glob ./**/*.tf | path dirname | uniq | each {|| $in | path relative-to (pwd) } | each {|| $"[($in)]\(($in)\)"} | to yaml | str replace --all "'" "" -->
-<!-- TODO: automatically generate this list via ./format.nu -->
+<!-- glob ./**/*.tf | path dirname | uniq | each {|| $in | path relative-to (pwd) } | each {|| $"[($in)]\(($in)\)"} | sort | to yaml | str replace --all "\"" "" -->
+<!-- TODO: automatically generate this list via `mise run docs` -->
 
-- [infra/proxmox/terraform](infra/proxmox/terraform/README.md)
-- [infra/proxmox/terraform/modules/proxmox_cloudinit_vm](infra/proxmox/terraform/modules/proxmox_cloudinit_vm/README.md)
-- [infra/proxmox/terraform/modules/proxmox_cloudinit_vm/modules/unifi_host_dns_records](infra/proxmox/terraform/modules/proxmox_cloudinit_vm/modules/unifi_host_dns_records/README.md)
-- [infra/k8s/digitalocean/terraform](infra/k8s/digitalocean/terraform/README.md)
-- [infra/k8s/homezone/terraform](infra/k8s/homezone/terraform/README.md)
-- [infra/k8s/homezone/terraform/modules/rook_ceph](infra/k8s/homezone/terraform/modules/rook_ceph/README.md)
-- [infra/k8s/homezone/terraform/modules/cluster_operators](infra/k8s/homezone/terraform/modules/cluster_operators/README.md)
-- [infra/k8s/homezone/terraform/modules/monitoring_stack](infra/k8s/homezone/terraform/modules/monitoring_stack/README.md)
-- [infra/k8s/homezone/terraform/modules/cilium](infra/k8s/homezone/terraform/modules/cilium/README.md)
-- [infra/k8s/homezone/terraform/modules/cluster_services](infra/k8s/homezone/terraform/modules/cluster_services/README.md)
-- [infra/secrets/terraform](infra/secrets/terraform/README.md)
-- [infra/secrets/terraform/modules/proxmox_secrets](infra/secrets/terraform/modules/proxmox_secrets/README.md)
-- [infra/secrets/terraform/modules/tfe_secrets](infra/secrets/terraform/modules/tfe_secrets/README.md)
-- [infra/secrets/terraform/modules/gh_secrets](infra/secrets/terraform/modules/gh_secrets/README.md)
-- [infra/digitalocean/terraform](infra/digitalocean/terraform/README.md)
-- [infra/digitalocean/nyc3/terraform](infra/digitalocean/nyc3/terraform/README.md)
-- [infra/tfcloud/terraform](infra/tfcloud/terraform/README.md)
-- [infra/unifi/terraform](infra/unifi/terraform/README.md)
-- [infra/tailscale/terraform](infra/tailscale/terraform/README.md)
+- [artifacts/modules/helm/argo-cd](artifacts/modules/helm/argo-cd)
+- [artifacts/modules/helm/argo-rollouts](artifacts/modules/helm/argo-rollouts)
+- [artifacts/modules/helm/cert-manager](artifacts/modules/helm/cert-manager)
+- [artifacts/modules/helm/kargo](artifacts/modules/helm/kargo)
+- [artifacts/modules/helm/kube-prometheus-stack](artifacts/modules/helm/kube-prometheus-stack)
+- [artifacts/modules/helm/kyverno](artifacts/modules/helm/kyverno)
+- [artifacts/modules/helm/metrics-server](artifacts/modules/helm/metrics-server)
+- [artifacts/modules/helm/tailscale-operator](artifacts/modules/helm/tailscale-operator)
+- [infra/digitalocean/nyc3/terraform](infra/digitalocean/nyc3/terraform)
+- [infra/digitalocean/terraform](infra/digitalocean/terraform)
+- [infra/k8s/digitalocean/terraform](infra/k8s/digitalocean/terraform)
+- [infra/k8s/homezone/terraform/modules/cilium](infra/k8s/homezone/terraform/modules/cilium)
+- [infra/k8s/homezone/terraform/modules/cluster_operators](infra/k8s/homezone/terraform/modules/cluster_operators)
+- [infra/k8s/homezone/terraform/modules/cluster_services](infra/k8s/homezone/terraform/modules/cluster_services)
+- [infra/k8s/homezone/terraform/modules/monitoring_stack](infra/k8s/homezone/terraform/modules/monitoring_stack)
+- [infra/k8s/homezone/terraform/modules/rook_ceph](infra/k8s/homezone/terraform/modules/rook_ceph)
+- [infra/k8s/homezone/terraform](infra/k8s/homezone/terraform)
+- [infra/proxmox/terraform/modules/proxmox_cloudinit_vm/modules/unifi_host_dns_records](infra/proxmox/terraform/modules/proxmox_cloudinit_vm/modules/unifi_host_dns_records)
+- [infra/proxmox/terraform/modules/proxmox_cloudinit_vm](infra/proxmox/terraform/modules/proxmox_cloudinit_vm)
+- [infra/proxmox/terraform](infra/proxmox/terraform)
+- [infra/secrets/terraform/modules/gh_secrets](infra/secrets/terraform/modules/gh_secrets)
+- [infra/secrets/terraform/modules/proxmox_secrets](infra/secrets/terraform/modules/proxmox_secrets)
+- [infra/secrets/terraform/modules/tfe_secrets](infra/secrets/terraform/modules/tfe_secrets)
+- [infra/secrets/terraform](infra/secrets/terraform)
+- [infra/tailscale/terraform](infra/tailscale/terraform)
+- [infra/tfcloud/terraform](infra/tfcloud/terraform)
+- [infra/unifi/terraform](infra/unifi/terraform)

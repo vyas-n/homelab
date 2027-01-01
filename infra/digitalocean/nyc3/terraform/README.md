@@ -11,12 +11,13 @@
 
 | Name         | Version |
 |--------------|---------|
-| digitalocean | 2.112.1 |
+| digitalocean | 2.113.0 |
 
 ## Resources
 
 | Name                                                                                                                                                      | Type        |
 |-----------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
+| [digitalocean_database_cluster.postgres](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/resources/database_cluster)        | resource    |
 | [digitalocean_kubernetes_cluster.do_k8s](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/resources/kubernetes_cluster)      | resource    |
 | [digitalocean_kubernetes_node_pool.pool1](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/resources/kubernetes_node_pool)   | resource    |
 | [digitalocean_project.bedrock](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/resources/project)                           | resource    |

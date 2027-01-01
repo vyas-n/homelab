@@ -1,0 +1,7 @@
+---
+# ref: https://dev.to/danquack/multi-cluster-prometheus-scaling-metrics-across-kubernetes-clusters-1eko
+prometheus:
+  prometheusSpec:
+    enableRemoteWriteReceiver: true
+    enableFeatures:
+      - remote-write-receiver

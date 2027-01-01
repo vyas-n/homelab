@@ -11,7 +11,7 @@
 
 | Name         | Version |
 |--------------|---------|
-| digitalocean | 2.112.1 |
+| digitalocean | 2.113.0 |
 
 ## Resources
 

@@ -14,6 +14,15 @@ resource "digitalocean_project_resources" "bedrock" {
   ]
 }
 
+resource "digitalocean_database_cluster" "postgres" {
+  name       = "postgres-cluster"
+  engine     = "pg"
+  version    = "18"
+  size       = "db-s-1vcpu-1gb"
+  region     = local.region
+  node_count = 1
+}
+
 resource "digitalocean_kubernetes_cluster" "do_k8s" {
   name          = "do-k8s"
   region        = local.region
@@ -37,6 +46,6 @@ resource "digitalocean_kubernetes_node_pool" "pool1" {
 
   # Grab available droplet sizes with `doctl kubernetes options sizes`
   # Grab their prices with: `doctl compute size list`
-  size       = "s-1vcpu-2gb"
+  size       = "s-2vcpu-4gb"
   node_count = 2
 }
