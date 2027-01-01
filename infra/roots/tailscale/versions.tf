@@ -11,7 +11,7 @@ terraform {
     }
 
     bucket = "tfstates"
-    key    = "github.com/vyas-n/homelab/infra/tailscale/terraform"
+    key    = "github.com/vyas-n/homelab/infra/roots/tailscale"
 
     skip_credentials_validation = true
     skip_requesting_account_id  = true

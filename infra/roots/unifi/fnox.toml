@@ -8,3 +8,5 @@ value = "Unifi Gateway Local User - 1pass-api/username"
 [secrets.UNIFI_PASSWORD]
 provider = "onepass"
 value = "Unifi Gateway Local User - 1pass-api/password"
+[secrets.UNIFI_INSECURE]
+default = "true"

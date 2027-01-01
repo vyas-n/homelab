@@ -17,7 +17,7 @@
 
 | Name         | Version |
 |--------------|---------|
-| digitalocean | 2.113.0 |
+| digitalocean | 2.115.0 |
 | kubernetes   | 3.6.0   |
 
 ## Modules
@@ -38,8 +38,6 @@
 
 | Name                                                                                                                                                    | Type        |
 |---------------------------------------------------------------------------------------------------------------------------------------------------------|-------------|
-| [kubernetes_manifest.harbor_kargo_project](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest)                 | resource    |
-| [kubernetes_manifest.homepage_kargo_project](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest)               | resource    |
 | [kubernetes_namespace_v1.ns](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/namespace_v1)                           | resource    |
 | [digitalocean_kubernetes_cluster.do_k8s](https://registry.terraform.io/providers/digitalocean/digitalocean/latest/docs/data-sources/kubernetes_cluster) | data source |
 
