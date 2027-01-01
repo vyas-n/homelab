@@ -46,11 +46,11 @@ jobs:
           name: MegaLinter reports
           path: |
             megalinter-reports
-      # - name: Upload MegaLinter scan results to GitHub Security tab
-      #   if: always() && !cancelled()
-      #   uses: github/codeql-action/upload-sarif@89a39a4e59826350b863aa6b6252a07ad50cf83e # v4.32.4
-      #   with:
-      #     sarif_file: megalinter-reports/megalinter-report.sarif
+      - name: Upload MegaLinter scan results to GitHub Security tab
+        if: always() && !cancelled()
+        uses: github/codeql-action/upload-sarif@v4.32.4
+        with:
+          sarif_file: megalinter-reports/megalinter-report.sarif
   zizmor:
     name: zizmor
     runs-on: ubuntu-slim
@@ -80,11 +80,11 @@ jobs:
         with:
           minimum_release_age: 7d
           cache: false
-      # - run: |
-      #     mise sbom --no-global > mise.cdx.json
-      # - uses: actions/upload-artifact@v7.0.2
-      #   with:
-      #     path: mise.cdx.json
+      - run: |
+          mise sbom --no-global > mise.cdx.json
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          path: mise.cdx.json
       - run: |
           uv export --format=cyclonedx1.5 > uv.cdx.json
       - uses: actions/upload-artifact@v7.0.2
