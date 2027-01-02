@@ -95,6 +95,7 @@ jobs:
         run: |
           k3d cluster create
           helm install -n sample sample . --create-namespace --wait=watcher --wait-for-jobs --timeout=5m0s
+          helm test -n sample sample --timeout=5m0s --logs
   sbom:
     name: SBOM
     runs-on: ubuntu-slim

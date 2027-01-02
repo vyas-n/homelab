@@ -36,11 +36,11 @@ Common labels
 {{- define "homepage.labels" -}}
 helm.sh/chart: {{ include "homepage.chart" . }}
 app.kubernetes.io/name: {{ include "homepage.name" . }}
+app.kubernetes.io/managed-by: {{ .Release.Service | quote }}
 {{ include "homepage.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
-app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
 {{/*
