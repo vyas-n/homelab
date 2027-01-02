@@ -46,7 +46,7 @@ jobs:
             megalinter-reports
       - name: Upload MegaLinter scan results to GitHub Security tab
         if: always() && !cancelled()
-        uses: github/codeql-action/upload-sarif@v4.32.4
+        uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: megalinter-reports/megalinter-report.sarif
   zizmor:
@@ -78,7 +78,7 @@ jobs:
         with:
           path: ~/.local/share/mise
           key: mise-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/mise.toml', '**/.mise.toml', '**/mise.*.toml', '**/.mise.*.toml', '**/mise.lock', '**/.mise.lock', '**/mise.*.lock', '**/.tool-versions') }}
-      - uses: jdx/mise-action@v5.6.0
+      - uses: jdx/mise-action@v5.7.0
         with:
           minimum_release_age: 7d
           cache: false
@@ -109,7 +109,7 @@ jobs:
         with:
           path: ~/.local/share/mise
           key: mise-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('**/mise.toml', '**/.mise.toml', '**/mise.*.toml', '**/.mise.*.toml', '**/mise.lock', '**/.mise.lock', '**/mise.*.lock', '**/.tool-versions') }}
-      - uses: jdx/mise-action@v5.6.0
+      - uses: jdx/mise-action@v5.7.0
         with:
           minimum_release_age: 7d
           cache: false
