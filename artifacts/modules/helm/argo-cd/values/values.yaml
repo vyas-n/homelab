@@ -2,6 +2,11 @@
 crds:
   install: true
 configs:
+  cm:
+    # Enable Manifest Compression: https://argo-cd.readthedocs.io/en/stable/operator-manual/manifest-compression/
+    resource.manifest.compression.enabled: "true"
+    resource.manifest.storage: "msgpack"
+    resource.manifest.compression: "zlib"
   params:
     server.insecure: true
 redis:

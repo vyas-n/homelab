@@ -16,7 +16,9 @@ hooks = [
   { id = "check-symlinks" },
   { id = "check-shebang-scripts-are-executable" },
   { id = "check-toml" },
-  { id = "check-yaml", args = ["--allow-multiple-documents"] },
+  { id = "check-yaml", args = [
+    "--allow-multiple-documents",
+  ], exclude = { glob = "artifacts/helm/*/templates/**" } },
   { id = "destroyed-symlinks" },
   { id = "detect-private-key" },
   { id = "end-of-file-fixer", exclude = "custom.css" },
@@ -57,4 +59,12 @@ name = "mise-lock"
 language = "system"
 entry = "mise lock"
 files = { glob = ".config/mise/*" }
+pass_filenames = false
+
+[[repos.hooks]]
+id = "lint"
+name = "lint"
+language = "system"
+entry = "mise run lint"
+types = ["terraform", "yaml"]
 pass_filenames = false

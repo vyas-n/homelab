@@ -8,7 +8,7 @@
   "yaml": {},
   "shuck": {},
   "terraform": {},
-  "excludes": ["**/node_modules", "**/*-lock.json", "**/.terraform"],
+  "excludes": ["**/node_modules", "**/*-lock.json", "**/.terraform", "**/templates"],
   "plugins": [
     "npm:@dprint/typescript@0.104.2",
     "npm:@dprint/json@0.28.3",

@@ -1,0 +1,4 @@
+# Tailscale provider
+[secrets.TAILSCALE_API_KEY]
+provider = "onepass"
+value = "Tailscale API Token/credential"

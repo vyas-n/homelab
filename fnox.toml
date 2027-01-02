@@ -12,6 +12,8 @@ vault = "Private"
 value = "GitHub-PAT-vyas-n/token"
 [secrets.MISE_GITHUB_TOKEN]
 value = "GitHub-PAT-vyas-n/token"
+[secrets.ZIZMOR_GITHUB_TOKEN]
+value = "GitHub-PAT-vyas-n/token"
 
 # S3 state backend
 [secrets.AWS_ACCESS_KEY_ID]
